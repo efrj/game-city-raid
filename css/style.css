@@ -1,0 +1,213 @@
+:root {
+  --desk: #07060a;
+  --plastic: #14110e;
+  --plastic-hi: #2c261e;
+  --amber: #e2b15c;
+  --ink: #cfc6b8;
+  --dim: #8d8478;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #1a1814 0%, transparent 55%),
+    var(--desk);
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 40px;
+}
+
+.room {
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.bezel {
+  width: min(96vw, 960px);
+  background:
+    linear-gradient(180deg, var(--plastic-hi), var(--plastic) 18%, #0c0b09 100%);
+  border-radius: 28px;
+  padding: 22px 22px 16px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.bezel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 10px;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.bezel-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#fullscreen {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(226, 177, 92, 0.45);
+  color: var(--amber);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#fullscreen:hover,
+#fullscreen:focus-visible {
+  background: rgba(226, 177, 92, 0.14);
+  outline: none;
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9dcf6a;
+  box-shadow: 0 0 8px #9dcf6a;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 2px #050403,
+    inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+canvas#view {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+}
+
+.screen:fullscreen,
+.screen:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.screen:fullscreen::backdrop,
+.screen:-webkit-full-screen::backdrop {
+  background: #000;
+}
+
+.screen:fullscreen #view,
+.screen:-webkit-full-screen #view {
+  width: min(100vw, calc(100vh * 4 / 3));
+  height: min(100vh, calc(100vw * 3 / 4));
+}
+
+.scan {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.plate {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 8px 0;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.manual {
+  width: min(96vw, 960px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px 32px;
+  border-top: 1px solid rgba(226, 177, 92, 0.25);
+  padding-top: 16px;
+}
+
+.manual h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  font-weight: normal;
+  color: var(--amber);
+}
+
+.manual p, .manual li {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.manual ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manual li span {
+  display: inline-block;
+  min-width: 9.5em;
+  color: var(--amber);
+}
+
+@media (max-width: 720px) {
+  .manual { grid-template-columns: 1fr; }
+  body { padding: 12px 10px 24px; }
+  .bezel { padding: 14px 12px 10px; border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan { display: none; }
+}

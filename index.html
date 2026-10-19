@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Raid</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="room">
+    <div class="bezel">
+      <div class="bezel-top">
+        <span>CITY RAID</span>
+        <span class="bezel-actions">
+          <button type="button" id="fullscreen" aria-pressed="false">TELA CHEIA</button>
+          <span class="led" aria-hidden="true"></span>
+        </span>
+      </div>
+      <div class="screen">
+        <canvas id="view" width="320" height="240" role="application" aria-label="City Raid"></canvas>
+        <div class="scan"></div>
+        <div class="vignette"></div>
+      </div>
+      <div class="plate">
+        <span>32-BIT</span>
+        <span>10 FASES</span>
+      </div>
+    </div>
+    <section class="manual">
+      <h1>MANUAL DE VOO</h1>
+      <p>Voe pela avenida, destrua o que cruzar a rota e passe sobre os tanques. A barricada no fim de cada trecho só abre no tiro. Dez distritos. Três vidas.</p>
+      <ul>
+        <li><span>Setas ou WASD</span> esquerda e direita desviam. Cima acelera, baixo freia.</li>
+        <li><span>Espaço, Z ou K</span> atira. Segure para rajada.</li>
+        <li><span>P ou Esc</span> pausa. M liga e desliga o som.</li>
+        <li><span>F</span> tela cheia. Esc sai da tela cheia.</li>
+        <li><span>Mouse</span> o lado da tela desvia e atira. O centro confirma os menus.</li>
+        <li><span>Controle</span> analógico, gatilhos e botão principal.</li>
+        <li><span>No título</span> 1 a 9 e 0 escolhem a fase para treino.</li>
+      </ul>
+    </section>
+  </div>
+  <noscript>City Raid precisa de JavaScript no navegador.</noscript>
+  <script src="js/font.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
