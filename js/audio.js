@@ -42,7 +42,8 @@
     if (!Sfx.osc || !Sfx.ctx) return;
     var f = 42 + Math.max(0, ratio) * 40;
     Sfx.osc.frequency.setTargetAtTime(f, Sfx.ctx.currentTime, 0.08);
-    var g = (!on || Sfx.muted) ? 0.0001 : 0.015 + ratio * 0.014;
+    var bed = Sfx.musicOn ? 0.004 : 0.015;
+    var g = (!on || Sfx.muted) ? 0.0001 : bed + ratio * bed;
     Sfx.gain.gain.setTargetAtTime(g, Sfx.ctx.currentTime, 0.06);
   };
 

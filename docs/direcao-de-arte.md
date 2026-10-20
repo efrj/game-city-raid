@@ -51,4 +51,24 @@ Fora do canvas, a página é uma mesa escura com um bisel de plástico quente, u
 
 ## Áudio
 
-`js/audio.js` usa um oscilador quadrado filtrado para o motor. A nota sobe com a velocidade. Tiros, explosões, queda, reabastecimento, tanque baixo, vida extra, fase concluída e vitória são rajadas curtas de quadrado ou de ruído. Nada é carregado de disco. Com M, ou com `cityraid.mute` igual a `1`, o módulo não abre o contexto de áudio para novos sons e cala o motor.
+`js/audio.js` usa um oscilador quadrado filtrado para o motor. A nota sobe com a velocidade. Tiros, explosões, queda, reabastecimento, tanque baixo, vida extra, fase concluída e vitória são rajadas curtas de quadrado ou de ruído. Com a música ligada, o motor fica mais baixo para a trilha ocupar a frente.
+
+`js/music.js` toca as trilhas. São peças originais no jeito de um jogo de voo do Super Nintendo: metais em onda quadrada com um leve deslize de afinação, um segundo oscilador desafinado, baixo em galope ou em pulso, caixa e chimbal feitos de ruído, e um eco de colcheia sincronizado com o andamento. Nada é arquivo de áudio e nada é citação de trilha da Nintendo.
+
+| Trecho | Andamento | Clima |
+| --- | --- | --- |
+| Abertura | 148 | Marcha em dó maior, oito compassos |
+| 1 Docks | 132 | Patrulha aberta, lá menor |
+| 2 Mercado | 158 | Dia claro, sol maior, ritmo saltado |
+| 3 Fundição | 124 | Pesada, ré menor, bumbo espaçado |
+| 4 Cidade Velha | 118 | Entardecer, fá sustenido menor |
+| 5 Neon | 166 | Arpejo em semicolcheias, mi menor |
+| 6 Torres | 150 | Metais largos, si bemol maior |
+| 7 Expressa | 176 | Corrida, lá maior, baixo em oitavas |
+| 8 Vielas | 142 | Sincopada, dó menor |
+| 9 Cívico | 128 | Ritmo pontuado, mi bemol maior |
+| 10 Cidadela | 160 | Ostinato frígio em mi |
+| Vitória | 136 | Fanfarra em dó |
+| Fim de jogo | 80 | Dois compassos graves |
+
+A abertura toca no título. Cada fase, inclusive o briefing, usa a faixa daquele distrito. A pausa segura a música no ponto em que parou. Vitória e fim de jogo trocam de faixa. O navegador só deixa o som começar depois de uma tecla, um clique ou um botão do controle. M corta música, motor e efeitos, e grava `cityraid.mute`.

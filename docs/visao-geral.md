@@ -22,6 +22,7 @@ css/style.css           mesa, bisel e tipografia da página
 js/font.js              fonte bitmap 5×7, com acentos
 js/logic.js             fases, física, colisão e projeção
 js/audio.js             motor, tiros e avisos em WebAudio
+js/music.js             trilhas da abertura, das fases e dos finais
 js/game.js              desenho, HUD, entrada e loop
 test/logic.test.js      simulação em Node
 jogar-macos.command     abre a página no macOS
@@ -30,4 +31,4 @@ jogar-windows.bat       abre a página no Windows
 docs/                   esta documentação
 ```
 
-A ordem dos scripts na página é `font.js`, `logic.js`, `audio.js`, `game.js`. `logic.js` e `font.js` também exportam `module.exports` para o teste em Node. `audio.js` e `game.js` só rodam no navegador.
+A ordem dos scripts na página é `font.js`, `logic.js`, `audio.js`, `music.js`, `game.js`. `logic.js`, `font.js` e `music.js` também exportam `module.exports` para o teste em Node. `audio.js` e `game.js` só rodam no navegador.

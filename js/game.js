@@ -881,6 +881,11 @@
   function onKeyDown(e) {
     held[e.code] = true;
     Sfx.unlock();
+    try { onKeyDownBody(e); }
+    finally { syncMusic(); }
+  }
+
+  function onKeyDownBody(e) {
     if (e.code === "ArrowLeft" || e.code === "ArrowRight" || e.code === "ArrowUp" || e.code === "ArrowDown" || e.code === "Space") {
       e.preventDefault();
     }
@@ -968,6 +973,7 @@
     if (atTitle) beginGame(0);
     else if (run && run.mode === "brief") City.engage(run);
     else if (run && (run.mode === "over" || run.mode === "win")) backToTitle();
+    syncMusic();
   });
   view.addEventListener("pointermove", function (e) {
     if (pointer) pointerAxis = pointerAxisFrom(e);
@@ -1018,8 +1024,22 @@
       acc -= 1 / 60;
       steps += 1;
     }
+    syncMusic();
     draw();
     requestAnimationFrame(loop);
+  }
+
+  function syncMusic() {
+    var id = null;
+    var hold = false;
+    if (!Sfx.muted) {
+      if (atTitle || !run) id = "title";
+      else if (run.mode === "over") id = "over";
+      else if (run.mode === "win") id = "win";
+      else id = "p" + run.phase;
+      hold = !atTitle && !!paused;
+    }
+    if (Sfx.score) Sfx.score(id, hold);
   }
   draw();
   requestAnimationFrame(loop);

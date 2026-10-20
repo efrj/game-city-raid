@@ -81,6 +81,8 @@ A barricada é testada por varredura: o nariz anterior está antes de `gate.z` e
 
 `localStorage` guarda `cityraid.best` e `cityraid.mute`. Se o armazenamento estiver bloqueado, o jogo segue sem recorde e sem memória do mudo.
 
+`js/music.js` compila as partituras na carga e o loop chama `Sfx.score` uma vez por quadro. O relógio da música é o `currentTime` do WebAudio, com agenda de 0,2 s, não o quadro do jogo. A identificação é `title`, `p0`…`p9`, `win` ou `over`. A pausa não avança o compasso.
+
 ## O que fica de fora de propósito
 
 Não há mapa salvo, conta de jogador, rede nem editor. A fase de treino escolhida no título começa uma partida nova naquele distrito. Não há continuação no meio de uma fase depois de fechar a aba.

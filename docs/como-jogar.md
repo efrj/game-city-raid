@@ -17,6 +17,8 @@ O jato voa para a frente sozinho. O jogador desvia, acelera, freia e atira. O ob
 
 No título, um clique começa a fase 1. As teclas 1–9 e 0 começam aquela fase do zero: pontuação 0 e 3 vidas. A aba do navegador em segundo plano pausa o voo.
 
+A abertura tem uma música, e cada distrito tem a sua, também durante o briefing. A pausa segura a faixa. M corta a música junto com o resto do som. O navegador só libera o áudio depois do primeiro toque de tecla, clique ou botão.
+
 F, ou o botão TELA CHEIA no topo do aparelho, põe só a tela do jogo em tela cheia, no maior 4:3 que cabe no monitor. F de novo volta à janela. Esc também sai da tela cheia e, nesse caso, não pausa. Fora da tela cheia, Esc pausa. Para pausar sem sair da tela cheia, use P ou Start.
 
 O manual impresso debaixo da tela repete o essencial.

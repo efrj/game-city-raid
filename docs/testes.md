@@ -1,12 +1,14 @@
 # Testes
 
-A suíte é `test/logic.test.js` e usa o teste embutido do Node. Na pasta do jogo:
+A suíte de regras é `test/logic.test.js`. A das trilhas é `test/music.test.js`. As duas usam o teste embutido do Node. Na pasta do jogo:
 
 ```
-node --test --test-timeout 180000 test/logic.test.js
+node --test --test-timeout 180000 test/logic.test.js test/music.test.js
 ```
 
-São 9 testes. Na última execução desta entrega, os 9 passaram. A duração foi cerca de 0,2 s de relógio. O limite de 180000 existe porque o piloto automático mede o tempo em passos simulados de 1/60 s, e o Node conta esse orçamento em milissegundos de parede se um teste travar de verdade. O piloto em si terminou em cerca de 130 ms.
+`test/music.test.js` confere as 13 faixas: abertura, fases 0 a 9, vitória e fim de jogo. Cada uma fecha o compasso, tem melodia, baixo e bateria.
+
+A suíte de regras tem 9 testes. Na última execução junto com a das trilhas, os 10 passaram. A duração foi cerca de 0,2 s de relógio. O limite de 180000 existe porque o piloto automático mede o tempo em passos simulados de 1/60 s, e o Node conta esse orçamento em milissegundos de parede se um teste travar de verdade. O piloto em si terminou em cerca de 130 ms.
 
 | Teste | O que prova |
 | --- | --- |
