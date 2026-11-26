@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges">
+  <defs>
+    <clipPath id="r">
+      <rect width="23" height="23" rx="4" ry="4"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <!-- Sky bands (Stage 1 Docks palette) -->
+    <rect x="0" y="0" width="23" height="4" fill="#1c2a4e"/>
+    <rect x="0" y="4" width="23" height="3" fill="#463e5a"/>
+    <rect x="0" y="7" width="23" height="3" fill="#a26258"/>
+    <rect x="0" y="10" width="23" height="2" fill="#e88858"/>
+
+    <!-- Pixel sun -->
+    <rect x="10" y="6" width="3" height="3" fill="#f4d068"/>
+    <rect x="9" y="7" width="5" height="1" fill="#f4d068"/>
+
+    <!-- Skyline silhouettes -->
+    <rect x="0" y="4" width="3" height="8" fill="#181420"/>
+    <rect x="3" y="7" width="3" height="5" fill="#221c2c"/>
+    <rect x="17" y="6" width="3" height="6" fill="#221c2c"/>
+    <rect x="20" y="3" width="3" height="9" fill="#181420"/>
+    <rect x="1" y="6" width="1" height="1" fill="#f0c84a"/>
+    <rect x="21" y="5" width="1" height="1" fill="#f0c84a"/>
+    <rect x="18" y="8" width="1" height="1" fill="#f0c84a"/>
+
+    <!-- Ground and perspective avenue -->
+    <rect x="0" y="12" width="23" height="11" fill="#141118"/>
+    <polygon points="8,12 15,12 22,23 1,23" fill="#2d2d3a"/>
+    <polygon points="7,12 8,12 1,23 0,23" fill="#e0b25a"/>
+    <polygon points="15,12 16,12 23,23 22,23" fill="#e0b25a"/>
+
+    <!-- Player jet shadow -->
+    <rect x="4" y="21" width="15" height="1" fill="#121018"/>
+
+    <!-- Player jet (exact 19x9 sprite from js/game.js, offset dx=2 dy=11) -->
+    <!-- Row 0: nose -->
+    <rect x="11" y="11" width="1" height="1" fill="#f0c84a"/>
+    <!-- Row 1 -->
+    <rect x="8" y="12" width="7" height="1" fill="#d5dbe6"/>
+    <!-- Row 2 -->
+    <rect x="6" y="13" width="2" height="1" fill="#d5dbe6"/>
+    <rect x="8" y="13" width="7" height="1" fill="#8b93a6"/>
+    <rect x="15" y="13" width="2" height="1" fill="#d5dbe6"/>
+    <!-- Row 3 -->
+    <rect x="4" y="14" width="4" height="1" fill="#8b93a6"/>
+    <rect x="8" y="14" width="8" height="1" fill="#d5dbe6"/>
+    <rect x="16" y="14" width="3" height="1" fill="#8b93a6"/>
+    <!-- Row 4: wings + cockpit -->
+    <rect x="2" y="15" width="5" height="1" fill="#8b93a6"/>
+    <rect x="7" y="15" width="4" height="1" fill="#d5dbe6"/>
+    <rect x="11" y="15" width="1" height="1" fill="#1c2430"/>
+    <rect x="12" y="15" width="4" height="1" fill="#d5dbe6"/>
+    <rect x="16" y="15" width="5" height="1" fill="#8b93a6"/>
+    <!-- Row 5 -->
+    <rect x="4" y="16" width="4" height="1" fill="#8b93a6"/>
+    <rect x="8" y="16" width="8" height="1" fill="#d5dbe6"/>
+    <rect x="16" y="16" width="3" height="1" fill="#8b93a6"/>
+    <!-- Row 6 -->
+    <rect x="5" y="17" width="2" height="1" fill="#8b93a6"/>
+    <rect x="10" y="17" width="3" height="1" fill="#d5dbe6"/>
+    <rect x="16" y="17" width="2" height="1" fill="#8b93a6"/>
+    <!-- Row 7: thrusters -->
+    <rect x="5" y="18" width="2" height="1" fill="#ff6a2a"/>
+    <rect x="11" y="18" width="1" height="1" fill="#d5dbe6"/>
+    <rect x="16" y="18" width="2" height="1" fill="#ff6a2a"/>
+    <!-- Row 8: engine glow -->
+    <rect x="8" y="19" width="7" height="1" fill="#ff6a2a"/>
+  </g>
+</svg>
