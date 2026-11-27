@@ -108,3 +108,7 @@ tmp/
 # ==========================================
 screenshots/
 captures/
+
+# Godot
+godot/.godot/
+godot/*.translation
